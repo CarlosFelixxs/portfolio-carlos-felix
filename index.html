@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      id="meta-description"
+      name="description"
+      content="Portfolio de Carlos Felix: software engineer, full stack developer e AI solutions architect."
+    />
+    <title>Carlos Felix | Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-nav micro" aria-label="Navegacao principal">
+      <div class="nav-groups">
+        <a href="#index" data-i18n="nav.home">Home</a>
+        <a href="#info" data-i18n="nav.profile">Perfil</a>
+        <a href="#work" data-i18n="nav.projects">Projetos</a>
+      </div>
+      <div class="nav-groups nav-social">
+        <a href="https://github.com/CarlosFelixxs" target="_blank" rel="noreferrer" data-i18n="nav.github">GitHub</a>
+        <a href="https://www.linkedin.com/in/carloshfelix" target="_blank" rel="noreferrer" data-i18n="nav.linkedin">LinkedIn</a>
+        <a href="#contact" data-i18n="nav.contact">Contato</a>
+        <div class="language-switch" aria-label="Language selector">
+          <button class="is-active" type="button" data-lang-option="pt" aria-pressed="true">PT</button>
+          <button type="button" data-lang-option="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section" id="index" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="hero-bg-motion">
+            <img src="assets/eu.png" alt="" />
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <p data-i18n="hero.copy">
+              Desenvolvedor full stack em formação contínua, com foco em
+              interfaces web, automação e soluções de IA aplicadas a produtos
+              digitais claros, úteis e sustentáveis.
+            </p>
+          </div>
+
+          <div class="hero-time reveal">
+            <p class="micro" data-i18n="hero.location">São Paulo</p>
+            <p class="micro" id="live-clock">BR 00:00:00</p>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <ul class="role-list micro reveal" aria-label="Funcoes principais">
+            <li data-i18n="roles.software">Software Engineer</li>
+            <li data-i18n="roles.ai">AI Solutions Architect</li>
+            <li data-i18n="roles.fullstack">Full Stack Developer</li>
+          </ul>
+          <h1 id="hero-title" class="hero-name reveal">Carlos.</h1>
+        </div>
+      </section>
+
+      <section class="section info-section" id="info" aria-labelledby="info-title">
+        <div class="section-kicker micro" data-i18n="info.kicker">Info</div>
+        <div class="section-content">
+          <h2 id="info-title" data-i18n="info.title">Construo experiências digitais com engenharia, clareza e inteligência aplicada.</h2>
+          <p data-i18n="info.body">
+            Este portfólio reúne projetos práticos que mostram evolução real:
+            do domínio de JavaScript no navegador a aplicações com estado,
+            consumo de APIs, persistência local, backend Node e integração com
+            modelos locais de IA.
+          </p>
+
+          <div class="capability-list" aria-label="Competencias principais">
+            <div class="capability-row reveal">
+              <span class="micro" data-i18n="capability.frontend.label">Frontend</span>
+              <p data-i18n="capability.frontend.body">Interfaces responsivas com HTML, CSS, JavaScript e atenção à hierarquia visual.</p>
+            </div>
+            <div class="capability-row reveal">
+              <span class="micro" data-i18n="capability.product.label">Produto</span>
+              <p data-i18n="capability.product.body">Fluxos organizados, estados claros, feedback de interação e persistência de dados.</p>
+            </div>
+            <div class="capability-row reveal">
+              <span class="micro" data-i18n="capability.ai.label">IA aplicada</span>
+              <p data-i18n="capability.ai.body">Experimentos full stack conectando prompts, APIs, validação e modelos locais.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section work-section" id="work" aria-labelledby="work-title">
+        <div class="section-kicker micro" data-i18n="work.kicker">Work</div>
+        <div class="section-content">
+          <h2 id="work-title" data-i18n="work.title">Projetos selecionados</h2>
+          <div class="project-list" aria-label="Projetos do portfolio">
+            <article class="project-row reveal">
+              <div>
+                <p class="project-index micro">01</p>
+                <h3>Pulse Tasks</h3>
+              </div>
+              <div class="project-details">
+                <p data-i18n="project.pulse.description">
+                  Gerenciador de tarefas em Vanilla JS com renderização dinâmica,
+                  filtros por status e persistência em localStorage.
+                </p>
+                <dl>
+                  <div>
+                    <dt data-i18n="project.problem">Problema</dt>
+                    <dd data-i18n="project.pulse.problem">Organizar tarefas sem depender de backend.</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="project.decision">Decisão</dt>
+                    <dd data-i18n="project.pulse.decision">Estado simples, atualização imediata da UI e dados salvos no navegador.</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="project-actions micro">
+                <a href="projetos/pulse-task/index.html" target="_blank" rel="noreferrer" data-i18n="project.demo">Demo</a>
+                <a href="https://github.com/CarlosFelixxs/portfolio-tech/tree/main/meu-portfolio/projetos/pulse-task" target="_blank" rel="noreferrer" data-i18n="project.code">Código</a>
+                <span>HTML CSS JS</span>
+              </div>
+            </article>
+
+            <article class="project-row reveal">
+              <div>
+                <p class="project-index micro">02</p>
+                <h3>Clima Dashboard</h3>
+              </div>
+              <div class="project-details">
+                <p data-i18n="project.weather.description">
+                  Dashboard meteorológico com busca por cidade, consumo de API
+                  pública, estados de loading/erro e histórico local.
+                </p>
+                <dl>
+                  <div>
+                    <dt data-i18n="project.problem">Problema</dt>
+                    <dd data-i18n="project.weather.problem">Transformar uma consulta externa em experiência rápida e legível.</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="project.decision">Decisão</dt>
+                    <dd data-i18n="project.weather.decision">Separar estados de busca, resposta vazia e falha para orientar o usuário.</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="project-actions micro">
+                <a href="projetos/clima-app/index.html" target="_blank" rel="noreferrer" data-i18n="project.demo">Demo</a>
+                <a href="https://github.com/CarlosFelixxs/portfolio-tech/tree/main/meu-portfolio/projetos/clima-app" target="_blank" rel="noreferrer" data-i18n="project.code">Código</a>
+                <span>Fetch API</span>
+              </div>
+            </article>
+
+            <article class="project-row reveal">
+              <div>
+                <p class="project-index micro">03</p>
+                <h3>Kanban Board</h3>
+              </div>
+              <div class="project-details">
+                <p data-i18n="project.kanban.description">
+                  Quadro Kanban com Drag and Drop nativo, serialização de estado
+                  e fallback de movimento para uso em mobile/touch.
+                </p>
+                <dl>
+                  <div>
+                    <dt data-i18n="project.problem">Problema</dt>
+                    <dd data-i18n="project.kanban.problem">Permitir reorganização visual sem perder contexto entre sessões.</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="project.decision">Decisão</dt>
+                    <dd data-i18n="project.kanban.decision">Persistir colunas e cartões, mantendo interação funcional em telas menores.</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="project-actions micro">
+                <a href="projetos/kanban-app/index.html" target="_blank" rel="noreferrer" data-i18n="project.demo">Demo</a>
+                <a href="https://github.com/CarlosFelixxs/portfolio-tech/tree/main/meu-portfolio/projetos/kanban-app" target="_blank" rel="noreferrer" data-i18n="project.code">Código</a>
+                <span>DnD State</span>
+              </div>
+            </article>
+
+            <article class="project-row reveal">
+              <div>
+                <p class="project-index micro">04</p>
+                <h3>AI Prompt Studio</h3>
+              </div>
+              <div class="project-details">
+                <p data-i18n="project.ai.description">
+                  Experimento full stack com frontend Vanilla, API Node/Express,
+                  validação defensiva e processamento de texto via Ollama local.
+                </p>
+                <dl>
+                  <div>
+                    <dt data-i18n="project.problem">Problema</dt>
+                    <dd data-i18n="project.ai.problem">Explorar uma interface de prompt sem expor credenciais externas.</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="project.decision">Decisão</dt>
+                    <dd data-i18n="project.ai.decision">Usar backend local para validar entradas e isolar a chamada ao modelo.</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="project-actions micro">
+                <a href="projetos/ai-studio/client/index.html" target="_blank" rel="noreferrer" data-i18n="project.demo">Demo</a>
+                <a href="https://github.com/CarlosFelixxs/portfolio-tech/tree/main/meu-portfolio/projetos/ai-studio" target="_blank" rel="noreferrer" data-i18n="project.code">Código</a>
+                <span>Node Ollama</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-kicker micro" data-i18n="contact.kicker">Contato</div>
+        <div class="section-content">
+          <h2 id="contact-title" data-i18n="contact.title">Disponível para projetos, colaboração e novas oportunidades.</h2>
+          <p data-i18n="contact.body">
+            Para falar comigo, use o LinkedIn ou WhatsApp. O GitHub fica aberto
+            para consulta dos projetos e evolução técnica.
+          </p>
+          <div class="contact-actions">
+            <a class="contact-link micro" href="https://www.linkedin.com/in/carloshfelix" target="_blank" rel="noreferrer" data-i18n="contact.linkedin">Abrir LinkedIn</a>
+            <a class="contact-link micro" href="https://wa.me/5511941352093" target="_blank" rel="noreferrer" data-i18n="contact.whatsapp">Chamar no WhatsApp</a>
+            <span class="contact-note micro" data-i18n="contact.note">Resposta mais rápida pelo WhatsApp</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clima Dashboard</title>
+    <meta
+      name="description"
+      content="Dashboard de clima com busca por cidade, consumo da Open-Meteo API e historico local."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="orb orb-north" aria-hidden="true"></div>
+    <div class="orb orb-south" aria-hidden="true"></div>
+
+    <main class="dashboard">
+      <header class="hero">
+        <p class="eyebrow">Projeto #1 do Portfólio</p>
+        <h1>Clima Dashboard</h1>
+        <p class="hero-copy">
+          Consulta em tempo real de temperatura e condicao do tempo usando API publica.
+        </p>
+      </header>
+
+      <section class="search-panel" aria-label="Busca de cidade">
+        <form id="search-form" class="search-form">
+          <label for="city-input" class="sr-only">Buscar cidade</label>
+          <input
+            id="city-input"
+            name="city"
+            type="text"
+            autocomplete="off"
+            placeholder="Ex: Sao Paulo"
+            maxlength="80"
+          />
+          <button type="submit">Pesquisar</button>
+        </form>
+      </section>
+
+      <section
+        id="result-card"
+        class="result-card"
+        aria-live="polite"
+        aria-atomic="true"
+        aria-busy="false"
+      >
+        <p id="status-message" class="status-message">Digite uma cidade para buscar o clima.</p>
+
+        <div id="weather-content" class="weather-content is-hidden">
+          <div class="weather-header">
+            <h2 id="city-name">-</h2>
+            <p id="region-name">-</p>
+          </div>
+
+          <div class="weather-main">
+            <p id="temperature" class="temperature">--</p>
+            <p id="weather-description" class="weather-description">--</p>
+          </div>
+
+          <div class="weather-meta">
+            <article class="meta-item">
+              <h3>Vento</h3>
+              <p><span id="wind-speed">--</span> km/h</p>
+            </article>
+            <article class="meta-item">
+              <h3>Fuso</h3>
+              <p id="timezone">--</p>
+            </article>
+            <article class="meta-item">
+              <h3>Atualizado</h3>
+              <p id="updated-at">--</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="history" aria-label="Historico de buscas">
+        <div class="history-head">
+          <h2>Ultimas pesquisas</h2>
+          <button id="clear-history" type="button" class="ghost-button">Limpar historico</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Prompt Studio | Projeto #3</title>
+    <meta
+      name="description"
+      content="Estudio de prompts com frontend em JavaScript puro conectado a backend Node seguro."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-left" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-right" aria-hidden="true"></div>
+
+    <main class="studio-app">
+      <header class="hero">
+        <p class="eyebrow">Projeto #3 do Portfolio</p>
+        <h1>AI Prompt Studio</h1>
+        <p class="hero-copy">
+          Seu texto entra no frontend, passa por um backend seguro e volta transformado pela IA sem expor a chave no navegador.
+        </p>
+      </header>
+
+      <section class="panel input-panel" aria-label="Texto de entrada">
+        <h2>Texto base</h2>
+        <textarea
+          id="source-text"
+          rows="10"
+          placeholder="Cole aqui o texto que voce quer transformar..."
+        ></textarea>
+      </section>
+
+      <section class="panel actions-panel" aria-label="Acoes de transformacao">
+        <h2>Acoes rapidas</h2>
+        <div class="actions-grid">
+          <button class="action-button" data-action="summarize_exec" type="button">
+            Resumir para Executivos
+          </button>
+          <button class="action-button" data-action="friendly_tone" type="button">
+            Deixar Tom Mais Amigavel
+          </button>
+          <button class="action-button" data-action="extract_bullets" type="button">
+            Extrair Balas/Topicos
+          </button>
+        </div>
+
+        <p id="studio-feedback" class="studio-feedback is-hidden" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel output-panel" aria-label="Resultado processado">
+        <div class="output-head">
+          <h2>Resultado</h2>
+          <button id="copy-button" type="button" class="ghost-button">Copiar</button>
+        </div>
+        <textarea id="result-text" rows="10" readonly placeholder="O resultado aparecera aqui..."></textarea>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

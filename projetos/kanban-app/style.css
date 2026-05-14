@@ -1,0 +1,444 @@
+:root {
+  color-scheme: dark;
+  --bg-base: #070f1e;
+  --bg-layer: rgba(9, 20, 38, 0.82);
+  --card: rgba(15, 30, 55, 0.9);
+  --line: rgba(156, 193, 255, 0.18);
+  --line-strong: rgba(156, 193, 255, 0.35);
+  --text-main: #e8f1ff;
+  --text-muted: #9ab1d3;
+
+  --todo-accent: #62d4ff;
+  --doing-accent: #ffcb6b;
+  --done-accent: #74e7b3;
+
+  --danger: #ff8fa1;
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --shadow: 0 26px 80px rgba(2, 9, 20, 0.52);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(98, 212, 255, 0.2), transparent 28%),
+    radial-gradient(circle at 5% 100%, rgba(116, 231, 179, 0.16), transparent 30%),
+    linear-gradient(145deg, #040919 0%, #08152a 52%, #0c1f3d 100%);
+}
+
+.bg-glow {
+  position: fixed;
+  width: 280px;
+  height: 280px;
+  border-radius: 999px;
+  filter: blur(20px);
+  opacity: 0.58;
+  pointer-events: none;
+}
+
+.bg-glow-top {
+  top: -120px;
+  right: -90px;
+  background: radial-gradient(circle, rgba(98, 212, 255, 0.4), transparent 72%);
+}
+
+.bg-glow-bottom {
+  left: -110px;
+  bottom: -120px;
+  background: radial-gradient(circle, rgba(116, 231, 179, 0.28), transparent 75%);
+}
+
+.kanban-app {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 28px auto;
+  padding: 26px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--bg-layer), rgba(7, 17, 34, 0.88));
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #a7d9ff;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.hero-copy {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 50rem;
+}
+
+/* Feedback visual da aplicacao (sucesso, info, erro).
+   Mantemos no topo para o usuario entender rapidamente o resultado da acao. */
+.board-feedback {
+  /* Layout com micro-icone + texto.
+     Usamos pseudo-elemento para nao precisar mexer no HTML da mensagem. */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Base do micro-icone: circulo pequeno com letra/sinal no centro.
+   Escolhemos conteudo ASCII (i, ok, !) para manter compatibilidade. */
+.board-feedback::before {
+  content: "i";
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.board-feedback.is-hidden {
+  display: none;
+}
+
+.board-feedback.is-info {
+  border-color: rgba(98, 212, 255, 0.28);
+  color: #cdefff;
+  background: rgba(98, 212, 255, 0.08);
+}
+
+.board-feedback.is-info::before {
+  content: "i";
+  color: #d7f2ff;
+  background: rgba(98, 212, 255, 0.25);
+}
+
+.board-feedback.is-success {
+  border-color: rgba(116, 231, 179, 0.35);
+  color: #d8f8ea;
+  background: rgba(116, 231, 179, 0.1);
+}
+
+.board-feedback.is-success::before {
+  content: "ok";
+  color: #e9fff4;
+  background: rgba(116, 231, 179, 0.25);
+}
+
+.board-feedback.is-error {
+  border-color: rgba(255, 143, 161, 0.4);
+  color: #ffd6de;
+  background: rgba(255, 143, 161, 0.12);
+}
+
+.board-feedback.is-error::before {
+  content: "!";
+  color: #ffe7ec;
+  background: rgba(255, 143, 161, 0.3);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kanban-column {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 12px;
+  min-height: 460px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(159, 196, 255, 0.14);
+  background: rgba(8, 19, 36, 0.75);
+}
+
+.kanban-column[data-status="doing"],
+.kanban-column[data-status="done"] {
+  grid-template-rows: auto 1fr;
+}
+
+.kanban-column[data-status="todo"] {
+  box-shadow: inset 0 2px 0 rgba(98, 212, 255, 0.45);
+}
+
+.kanban-column[data-status="doing"] {
+  box-shadow: inset 0 2px 0 rgba(255, 203, 107, 0.55);
+}
+
+.kanban-column[data-status="done"] {
+  box-shadow: inset 0 2px 0 rgba(116, 231, 179, 0.5);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.column-header h2 {
+  margin: 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 1.1rem;
+}
+
+.column-count {
+  min-width: 30px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #001225;
+}
+
+.kanban-column[data-status="todo"] .column-count {
+  background: var(--todo-accent);
+}
+
+.kanban-column[data-status="doing"] .column-count {
+  background: var(--doing-accent);
+}
+
+.kanban-column[data-status="done"] .column-count {
+  background: var(--done-accent);
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.task-form input {
+  min-width: 0;
+  padding: 12px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: rgba(5, 12, 25, 0.65);
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.task-form input::placeholder {
+  color: #86a4ce;
+}
+
+.task-form input:focus {
+  border-color: var(--line-strong);
+  box-shadow: 0 0 0 4px rgba(98, 212, 255, 0.15);
+}
+
+/* Estado de validacao visual para erro de entrada.
+   Ex.: tentativa de criar tarefa vazia. */
+.task-form input.has-error {
+  border-color: rgba(255, 143, 161, 0.55);
+  box-shadow: 0 0 0 4px rgba(255, 143, 161, 0.14);
+}
+
+.task-form button,
+.delete-button,
+.move-button {
+  transition: transform 160ms ease, opacity 160ms ease, border-color 160ms ease;
+}
+
+.task-form button {
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 0 15px;
+  font-weight: 700;
+  color: #042744;
+  background: linear-gradient(120deg, #73dcff, #9be8ff);
+  cursor: pointer;
+}
+
+.task-form button:hover,
+.task-form button:focus-visible,
+.delete-button:hover,
+.delete-button:focus-visible,
+.move-button:hover,
+.move-button:focus-visible {
+  transform: translateY(-1px);
+}
+
+.task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 240px;
+  border-radius: var(--radius-md);
+  border: 1px dashed transparent;
+}
+
+/* Estado vazio com pseudo-elemento para guiar o usuario. */
+.task-list.is-empty::before {
+  content: "Sem tarefas nesta coluna";
+  display: grid;
+  place-items: center;
+  min-height: 92px;
+  font-size: 0.86rem;
+  color: #86a3c9;
+  border: 1px dashed rgba(159, 196, 255, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.task-list.drag-over {
+  border-color: rgba(159, 196, 255, 0.42);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.kanban-card {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(159, 196, 255, 0.16);
+  background: linear-gradient(180deg, var(--card), rgba(11, 22, 43, 0.95));
+  cursor: grab;
+}
+
+.kanban-card:focus-visible {
+  outline: 2px solid rgba(159, 196, 255, 0.52);
+  outline-offset: 1px;
+}
+
+.kanban-card.is-dragging {
+  opacity: 0.45;
+  transform: scale(0.985);
+  cursor: grabbing;
+}
+
+.card-title {
+  margin: 0;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.card-meta {
+  margin: 8px 0 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.move-button,
+.delete-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid rgba(159, 196, 255, 0.26);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.move-button[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.delete-button {
+  color: #ffc0cb;
+}
+
+.delete-button:hover,
+.delete-button:focus-visible {
+  border-color: rgba(255, 143, 161, 0.55);
+}
+
+/* Desktop: escondemos fallback de setas para manter visual limpo.
+   O desktop usa arrastar/soltar nativo como interacao principal. */
+.move-button {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile/tablet touch: habilitamos fallback explicito de setas. */
+@media (max-width: 880px), (pointer: coarse) {
+  .kanban-app {
+    margin: 14px;
+    padding: 18px 14px;
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+  }
+
+  .kanban-column {
+    min-height: auto;
+  }
+
+  .move-button {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 540px) {
+  .task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .task-form button {
+    min-height: 44px;
+  }
+}

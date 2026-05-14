@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-glow background-glow-left" aria-hidden="true"></div>
+    <div class="background-glow background-glow-right" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <section class="todo-card" aria-labelledby="app-title">
+        <header class="hero">
+          <p class="eyebrow">Organize seu foco</p>
+          <h1 id="app-title">Pulse Tasks</h1>
+          <p class="hero-copy">
+            Sua lista de tarefas com visual limpo, ritmo leve e prioridade no que importa.
+          </p>
+        </header>
+
+        <form class="task-form" id="task-form">
+          <label class="sr-only" for="task-input">Nova tarefa</label>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            maxlength="120"
+            placeholder="Escreva sua próxima tarefa"
+            autocomplete="off"
+          />
+          <button type="submit">Adicionar</button>
+        </form>
+
+        <section class="toolbar" aria-label="Filtros e resumo">
+          <div class="filters" role="tablist" aria-label="Filtrar tarefas">
+            <button class="filter-button is-active" type="button" data-filter="all">Todas</button>
+            <button class="filter-button" type="button" data-filter="active">Ativas</button>
+            <button class="filter-button" type="button" data-filter="completed">Concluidas</button>
+          </div>
+          <p class="task-summary" id="task-summary">0 tarefas pendentes</p>
+        </section>
+
+        <section class="list-panel">
+          <ul class="task-list" id="task-list" aria-live="polite"></ul>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon" aria-hidden="true"></div>
+            <h2>Nada por aqui ainda</h2>
+            <p>Adicione sua primeira tarefa e comece o dia com clareza.</p>
+          </div>
+        </section>
+
+        <footer class="card-footer">
+          <p class="storage-hint">Suas tarefas ficam salvas neste navegador.</p>
+          <button class="clear-button" id="clear-completed" type="button">Limpar concluidas</button>
+        </footer>
+      </section>
+    </main>
+
+    <template id="task-item-template">
+      <li class="task-item">
+        <button class="toggle-button" type="button" aria-label="Marcar tarefa"></button>
+        <span class="task-text"></span>
+        <button class="delete-button" type="button" aria-label="Remover tarefa">Remover</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+  </html>

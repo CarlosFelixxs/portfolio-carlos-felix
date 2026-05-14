@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board | Projeto #2</title>
+    <meta
+      name="description"
+      content="Kanban Board com Drag and Drop nativo, fallback mobile e persistencia em localStorage."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-top" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-bottom" aria-hidden="true"></div>
+
+    <main class="kanban-app">
+      <header class="hero">
+        <p class="eyebrow">Projeto #2 do Portfolio</p>
+        <h1>Kanban Board</h1>
+        <p class="hero-copy">
+          Evolucao de estado: agora cada tarefa viaja por colunas usando Drag and Drop nativo, com fallback de botoes no mobile.
+        </p>
+
+        <!-- Area de feedback global da interface.
+             Ela exibe retorno para cenarios de erro/sucesso (ex.: card vazio, falha ao salvar). -->
+        <p id="board-feedback" class="board-feedback is-hidden" role="status" aria-live="polite"></p>
+      </header>
+
+      <section class="board" id="kanban-board" aria-label="Quadro Kanban">
+        <article class="kanban-column" data-status="todo">
+          <header class="column-header">
+            <h2>A Fazer</h2>
+            <span class="column-count" id="count-todo">0</span>
+          </header>
+
+          <form id="task-form" class="task-form">
+            <label class="sr-only" for="task-input">Nova tarefa</label>
+            <input
+              id="task-input"
+              name="task"
+              type="text"
+              maxlength="120"
+              autocomplete="off"
+              placeholder="Ex: Planejar landing page"
+            />
+            <button type="submit">Adicionar</button>
+          </form>
+
+          <ul class="task-list" data-status="todo" aria-label="Lista de tarefas a fazer"></ul>
+        </article>
+
+        <article class="kanban-column" data-status="doing">
+          <header class="column-header">
+            <h2>Em Progresso</h2>
+            <span class="column-count" id="count-doing">0</span>
+          </header>
+
+          <ul class="task-list" data-status="doing" aria-label="Lista de tarefas em progresso"></ul>
+        </article>
+
+        <article class="kanban-column" data-status="done">
+          <header class="column-header">
+            <h2>Concluido</h2>
+            <span class="column-count" id="count-done">0</span>
+          </header>
+
+          <ul class="task-list" data-status="done" aria-label="Lista de tarefas concluidas"></ul>
+        </article>
+      </section>
+    </main>
+
+    <template id="task-card-template">
+      <li class="kanban-card" draggable="true" tabindex="0">
+        <div class="card-content">
+          <p class="card-title"></p>
+          <p class="card-meta"></p>
+        </div>
+
+        <div class="card-actions">
+          <button class="move-button move-left" type="button" aria-label="Mover para a coluna anterior">
+            <span aria-hidden="true">&lt;</span>
+          </button>
+          <button class="move-button move-right" type="button" aria-label="Mover para a proxima coluna">
+            <span aria-hidden="true">&gt;</span>
+          </button>
+
+          <button class="delete-button" type="button" aria-label="Excluir tarefa">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M9 3h6l1 2h4v2h-1l-1 13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 7H4V5h4l1-2Zm-2 4 1 13h8l1-13H7Zm3 2h2v9h-2V9Zm4 0h2v9h-2V9Z"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
