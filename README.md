@@ -1,43 +1,43 @@
 # Carlos Felix Portfolio
 
-Portfólio unificado em desenvolvimento.
+Professional bilingual portfolio for Carlos Felix, focused on software engineering, full-stack development and applied AI.
 
-Esta base combina:
+The portfolio presents selected technical projects with demo links, source code links, problem statements and implementation decisions.
 
-- a capa visual do repositório `Carlos-Felix`
-- os projetos técnicos do repositório `portfolio-tech`
+## Highlights
 
-## Preview local
+- Bilingual PT/EN homepage with client-side language switch
+- Selected project demos under `projetos/`
+- Project source links pointing to this repository
+- LinkedIn and WhatsApp as contact channels
+- Responsive layout for desktop and mobile
+
+## Local Preview
 
 ```powershell
 python -m http.server 3000
 ```
 
-Depois acesse:
+Then open:
 
 ```text
 http://localhost:3000
 ```
 
-## Estrutura
+## Structure
 
-- `index.html`: home integrada
-- `style.css`: identidade visual inicial baseada na capa
-- `script.js`: relógio de São Paulo e animações de entrada
-- `assets/eu.png`: imagem principal da capa
-- `projetos/`: demos migradas do portfólio técnico
+- `index.html`: integrated homepage and selected projects
+- `style.css`: visual identity and responsive layout
+- `script.js`: Sao Paulo clock, reveal animations and i18n dictionary
+- `assets/eu.png`: main profile image
+- `projetos/`: portfolio project demos
 
-## Estado atual
+## Current Positioning
 
-- home bilíngue PT/EN com switch client-side
-- projetos com demo, link de código, problema e decisão técnica
-- LinkedIn e WhatsApp conectados como canais reais de contato
-- preview validado em desktop e mobile no Browser/IAB
-- teste automatizado básico para o dicionário de i18n
+AI / GenAI Software Engineer | Full-Stack Developer | Python, FastAPI, React, AWS Bedrock, LangChain, LangGraph
 
-## Próximas etapas
+## Next Steps
 
-- transformar a base em Vite + React + TypeScript
-- revisar textos finais em PT/EN
-- alinhar design das demos com a capa
-- publicar em um novo repositorio GitHub
+- Evolve the portfolio into Vite + React + TypeScript
+- Add stronger AI/GenAI project case studies
+- Improve project READMEs with architecture, setup and screenshots
